@@ -1,0 +1,308 @@
+<!Doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body{
+            background:#f8f9fa;
+        }
+
+        .profile-card{
+            border:1px solid #ddd;
+            padding:20px;
+            border-radius:10px;
+            background:#fff;
+        }
+
+        .profile-img{
+            width:180px;
+            height:180px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid #dee2e6;
+        }
+
+        .nav-tabs .nav-link{
+            font-weight:600;
+        }
+
+        .table th{
+            background:#f1f1f1;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="row mb-4">
+
+                <div class="col-md-3 text-center">
+
+                    <img src="image.png"
+                         class="profile-img mb-3"
+                         alt="Student">
+
+                    <h4>Ali</h4>
+                    <button
+                     class="btn btn-primary"
+                     type="button"
+                     data-bs-toggle="offcanvas"
+                     data-bs-target="#editStudent"
+                     aria-controls="editStudent">
+                     Edit
+                    </button>
+                    <!-- Edit Student Offcanvas -->
+<div
+    class="offcanvas offcanvas-end"
+    tabindex="-1"
+    id="editStudent"
+    aria-labelledby="editStudentLabel">
+
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="editStudentLabel">
+            Edit Student
+        </h5>
+
+        <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close">
+        </button>
+    </div>
+
+    <div class="offcanvas-body">
+
+        <form>
+
+            <!-- Name -->
+            <div class="mb-3">
+                <label for="studentName" class="form-label">
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="studentName"
+                    value="Ali">
+            </div>
+
+            <!-- Batch -->
+            <div class="mb-3">
+                <label for="studentBatch" class="form-label">
+                    Batch
+                </label>
+
+                <select class="form-select" id="studentBatch">
+                    <option selected>6th Semester</option>
+                    <option>5th Semester</option>
+                    <option>4th Semester</option>
+                    <option>3rd Semester</option>
+                </select>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="studentEmail" class="form-label">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    class="form-control"
+                    id="studentEmail"
+                    placeholder="student@example.com">
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label for="studentPhone" class="form-label">
+                    Phone
+                </label>
+
+                <input
+                    type="tel"
+                    class="form-control"
+                    id="studentPhone"
+                    placeholder="03XX-XXXXXXX">
+            </div>
+
+            <!-- Profile Picture -->
+            <div class="mb-3">
+                <label for="profilePic" class="form-label">
+                    Profile Picture
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    id="profilePic"
+                    accept="image/*">
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+                </div>
+
+                <div class="col-md-9 d-flex align-items-center">
+
+                    <div>
+                        <h3>Student Profile</h3>
+                        <p class="text-muted">
+                            Welcome to Student Dashboard
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="nav nav-tabs" id="studentTabs">
+
+                <li class="nav-item">
+                    <button class="nav-link active"
+                            data-bs-toggle="tab"
+                            data-bs-target="#assignment">
+                        Assignments
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link"
+                            data-bs-toggle="tab"
+                            data-bs-target="#quiz">
+                        Quizzes
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link"
+                            data-bs-toggle="tab"
+                            data-bs-target="#attendance">
+                        Attendance
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content mt-4">
+                <div class="tab-pane fade show active" id="assignment">
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Submitted Date</th>
+                            <th>Topic</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+                            <td>Assignment 1</td>
+                            <td>20-Jun-2026</td>
+                            <td>HTML</td>
+                            <td><span class="badge bg-success">Submitted</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Assignment 2</td>
+                            <td>24-Jun-2026</td>
+                            <td>CSS</td>
+                            <td><span class="badge bg-warning">Pending</span></td>
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="tab-pane fade" id="quiz">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+
+                        <tr>
+                            <th>Quiz</th>
+                            <th>Date</th>
+                            <th>Marks</th>
+                            <th>Total</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr>
+                            <td>Quiz 1</td>
+                            <td>15-Jun-2026</td>
+                            <td>18</td>
+                            <td>20</td>
+                        </tr>
+
+                        <tr>
+                            <td>Quiz 2</td>
+                            <td>22-Jun-2026</td>
+                            <td>16</td>
+                            <td>20</td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tab-pane fade" id="attendance">
+
+                    <table class="table table-bordered table-hover">
+
+                        <thead>
+
+                        <tr>
+                            <th>Month</th>
+                            <th>Present</th>
+                            <th>Absent</th>
+                            <th>Percentage</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+                            <td>June</td>
+                            <td>24</td>
+                            <td>2</td>
+                            <td>92%</td>
+                        </tr>
+
+                        <tr>
+                            <td>July</td>
+                            <td>26</td>
+                            <td>1</td>
+                            <td>96%</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
